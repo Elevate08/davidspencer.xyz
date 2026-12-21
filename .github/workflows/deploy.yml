@@ -25,10 +25,14 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Read pinned Hugo version
+        id: hugo
+        run: echo "version=$(tr -d '[:space:]' < .hugo-version)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: ${{ steps.hugo.outputs.version }}
           extended: true
 
       - name: Build site

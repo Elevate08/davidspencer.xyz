@@ -1,0 +1,74 @@
+name: Update Hugo
+
+# Hugo is pinned in .hugo-version so builds are reproducible. This job keeps the
+# pin current: when a newer release exists it test-builds the site with it, and
+# only then commits the bump to master and dispatches the deploy. A failed build
+# leaves the old pin in place and fails this run (GitHub emails the owner).
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: hugo-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Compare pinned and latest Hugo
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(tr -d '[:space:]' < .hugo-version)
+          latest=$(gh api repos/gohugoio/hugo/releases/latest --jq '.tag_name' | sed 's/^v//')
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          newest=$(printf '%s\n%s\n' "$current" "$latest" | sort -V | tail -n1)
+          if [ "$latest" != "$current" ] && [ "$newest" = "$latest" ]; then
+            echo "update=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "update=false" >> "$GITHUB_OUTPUT"
+            echo "Hugo $current is current (latest release: $latest)"
+          fi
+
+      - name: Setup new Hugo
+        if: steps.v.outputs.update == 'true'
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ steps.v.outputs.latest }}
+          extended: true
+
+      - name: Test build with new Hugo
+        if: steps.v.outputs.update == 'true'
+        env:
+          HUGO_ENVIRONMENT: production
+          HUGO_ENV: production
+        run: hugo --minify --destination "$RUNNER_TEMP/public"
+
+      - name: Commit bump and deploy
+        if: steps.v.outputs.update == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "${{ steps.v.outputs.latest }}" > .hugo-version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .hugo-version
+          git commit -m "chore(hugo): bump Hugo to ${{ steps.v.outputs.latest }}"
+          git push origin HEAD:master
+          # Pushes made with GITHUB_TOKEN do not trigger deploy.yml, so run it explicitly.
+          gh workflow run deploy.yml --ref master
