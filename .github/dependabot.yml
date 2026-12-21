@@ -1,0 +1,16 @@
+# Keeps the GitHub Actions used by the Pages workflow current.
+# Part of the GitHub Pages standard (wiki: Infrastructure/github-pages).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  # PaperMod theme submodule.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
