@@ -1,80 +1,87 @@
 baseURL: https://davidspencer.xyz
-languageCode: en-us
+locale: en-us
 title: David Spencer
-theme: PaperMod
+theme: LoveIt
 enableRobotsTXT: true
 
 outputs:
   home:
     - HTML
     - RSS
-    - JSON
+    - JSON # search index
 
 params:
+  description: Tech Tutorials
+  defaultTheme: auto
+
   author:
     name: "David Spencer"
     email: "david@ddemail.us"
-  env: production
-  defaultTheme: auto
-  ShowReadingTime: true
-  ShowShareButtons: true
-  ShowCodeCopyButtons: true
-  ShowFullTextinRSS: true
-  ShowBreadCrumbs: true
-  ShowPostNavLinks: false
-  ShowToc: true
-  comments: false
 
-  assets:
-    disableHLJS: true
-    disableFingerprinting: false
-    favicon: "/favicon.ico"
-    favicon16x16: "/favicon-16x16.png"
-    favicon32x32: "/favicon-32x32.png"
-    apple_touch_icon: "/apple-touch-icon.png"
-    safari_pinned_tab: "/safari-pinned-tab.svg"
+  header:
+    title:
+      name: David Spencer
 
-  homeInfoParams:
-    Title: David Spencer
-    Content: Tech Tutorials
+  footer:
+    since: 2021
+    license: ""
 
-  socialIcons:
-    - name: "linkedin"
-      url: "https://www.linkedin.com/in/davidjspencer/"
-    - name: "github"
-      url: "https://github.com/Elevate08"
-    - name: "email"
-      url: "mailto:david@ddemail.us"
-    - name: "rss"
-      url: "/index.xml"
+  home:
+    profile:
+      enable: true
+      avatarURL: /me_avatar.png
+      title: David Spencer
+      subtitle: Tech Tutorials
+      social: true
+    posts:
+      enable: true
+      sections: ["posts"]
+      paginate: 10
 
-  editPost:
-    URL: "https://github.com/Elevate08/davidspencer.xyz/blob/master/content"
-    Text: "Suggest Changes" # edit text
-    appendFilePath: true # to append file path to Edit link
+  social:
+    GitHub: Elevate08
+    Linkedin: davidjspencer
+    Email: david@ddemail.us
+    RSS: true
 
-  fuseOpts:
-    minMatchCharLength: 3
-    keys: ["title", "content", "summary"]
+  search:
+    enable: true
+    type: fuse
+    contentLength: 4000
+    maxResultLength: 10
+    snippetLength: 30
+    highlightTag: em
+
+  page:
+    rssFullText: true
+    linkToMarkdown: false
+    editURL: "https://github.com/Elevate08/davidspencer.xyz/blob/master/{path}"
+    share: ["X", "Linkedin", "Facebook", "HackerNews", "Reddit"]
+    toc:
+      enable: true
+      auto: false
+    code:
+      copy: true
+      maxShownLines: 50
 
 menu:
   main:
-    - identifier: categories
-      name: categories
-      url: /categories/
+    - identifier: posts
+      name: Posts
+      url: /posts/
       weight: 10
-    - identifier: tags
-      name: tags
-      url: /tags/
+    - identifier: categories
+      name: Categories
+      url: /categories/
       weight: 20
-    - identifier: search
-      name: search
-      url: /search/
+    - identifier: tags
+      name: Tags
+      url: /tags/
       weight: 30
 
 markup:
   highlight:
     codeFences: true
     guessSyntax: false
-    style: native
+    noClasses: false
     tabWidth: 4

@@ -9,7 +9,7 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-  # PaperMod theme submodule.
+  # LoveIt theme submodule.
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:

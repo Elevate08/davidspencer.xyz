@@ -1,0 +1,6 @@
+/* LoveIt loads this in place of its empty custom.css. Posts mark images with #center. */
+img[src$="#center"] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
