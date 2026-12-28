@@ -11,7 +11,7 @@ outputs:
     - JSON # search index
 
 params:
-  description: Tech Tutorials
+  description: AI · Open Source · Homelab · DevOps
   defaultTheme: auto
 
   author:
@@ -31,7 +31,7 @@ params:
       enable: true
       avatarURL: /me_avatar.png
       title: David Spencer
-      subtitle: Tech Tutorials
+      subtitle: AI · Open Source · Homelab · DevOps
       social: true
     posts:
       enable: true
